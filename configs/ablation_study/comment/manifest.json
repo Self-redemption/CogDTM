@@ -1,0 +1,165 @@
+﻿{
+  "base_config": "configs/train_comment.yaml",
+  "experiments": [
+    {
+      "name": "full_reference",
+      "kind": "reference",
+      "description": "Full model with spike-and-slab stance, full semantic/label evidence, Pperp projection, and document cognition residuals.",
+      "config": "configs/ablation_study/comment/full_reference.yaml",
+      "out_dir": "runs/ablation_study/comment/full_reference",
+      "updates": "{\"cognition_label_control\": \"none\", \"disable_residual_projection\": false, \"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"concat\", \"stance_lowrank_dim\": 24, \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"embedding_residual\"}"
+    },
+    {
+      "name": "ablation_gaussian_prior",
+      "kind": "ablation",
+      "description": "Gaussian smoothed stance prior: stance_prior_type=gaussian.",
+      "config": "configs/ablation_study/comment/ablation_gaussian_prior.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_gaussian_prior",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_prior_type\": \"gaussian\", \"stance_smooth_transition_std\": 0.05}"
+    },
+    {
+      "name": "ablation_label_only_evidence",
+      "kind": "ablation",
+      "description": "Label-only stance evidence: stance_evidence_mode=label_only.",
+      "config": "configs/ablation_study/comment/ablation_label_only_evidence.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_label_only_evidence",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"label_only\", \"stance_prior_type\": \"spike_slab\"}"
+    },
+    {
+      "name": "ablation_direct_word_distribution",
+      "kind": "ablation",
+      "description": "Use observed topic-word distributions directly as stance evidence instead of converting them to word-embedding residuals.",
+      "config": "configs/ablation_study/comment/ablation_direct_word_distribution.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_direct_word_distribution",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_mode\": \"concat\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution\"}"
+    },
+    {
+      "name": "ablation_direct_word_distribution_residual",
+      "kind": "ablation",
+      "description": "Use vocabulary-space observed-minus-event word-distribution residuals as stance evidence.",
+      "config": "configs/ablation_study/comment/ablation_direct_word_distribution_residual.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_direct_word_distribution_residual",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_mode\": \"concat\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_fusion_project_add",
+      "kind": "fusion_ablation",
+      "description": "Project word-distribution residuals and cognition labels into a shared space and add them.",
+      "config": "configs/ablation_study/comment/ablation_fusion_project_add.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_fusion_project_add",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"project_add\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_fusion_gated",
+      "kind": "fusion_ablation",
+      "description": "Use cognition labels to gate word-distribution residual features.",
+      "config": "configs/ablation_study/comment/ablation_fusion_gated.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_fusion_gated",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"gated\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_fusion_film",
+      "kind": "fusion_ablation",
+      "description": "Use cognition labels to FiLM-modulate projected word-distribution residual features.",
+      "config": "configs/ablation_study/comment/ablation_fusion_film.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_fusion_film",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"film\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_fusion_word_only",
+      "kind": "fusion_ablation",
+      "description": "Use word-distribution residual evidence without cognition-label evidence in the stance encoder.",
+      "config": "configs/ablation_study/comment/ablation_fusion_word_only.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_fusion_word_only",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"word_only\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_fusion_cognition_only",
+      "kind": "fusion_ablation",
+      "description": "Use cognition-label evidence without word-distribution residual evidence in the stance encoder.",
+      "config": "configs/ablation_study/comment/ablation_fusion_cognition_only.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_fusion_cognition_only",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_fusion_dim\": 256, \"stance_fusion_mode\": \"cognition_only\", \"stance_prior_type\": \"spike_slab\", \"stance_word_feature_type\": \"distribution_residual\"}"
+    },
+    {
+      "name": "ablation_no_label_drift_driver",
+      "kind": "ablation",
+      "description": "Remove label-drift jump driver by fixing w_label=0.",
+      "config": "configs/ablation_study/comment/ablation_no_label_drift_driver.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_no_label_drift_driver",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_jump_label_weight\": 0.0, \"stance_prior_type\": \"spike_slab\", \"w_label\": 0.0}"
+    },
+    {
+      "name": "ablation_no_residual_projection",
+      "kind": "ablation",
+      "description": "Ablate Pperp by using raw cognition residuals without orthogonal projection.",
+      "config": "configs/ablation_study/comment/ablation_no_residual_projection.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_no_residual_projection",
+      "updates": "{\"disable_residual_projection\": true, \"disable_stance\": false}"
+    },
+    {
+      "name": "ablation_no_doc_residual",
+      "kind": "ablation",
+      "description": "Remove document-level cognition residuals: residual_scale=0.",
+      "config": "configs/ablation_study/comment/ablation_no_doc_residual.yaml",
+      "out_dir": "runs/ablation_study/comment/ablation_no_doc_residual",
+      "updates": "{\"disable_stance\": false, \"residual_scale\": 0.0}"
+    },
+    {
+      "name": "negative_control_shuffle_labels",
+      "kind": "negative_control",
+      "description": "Shuffle cognition labels among valid documents while preserving the empirical label multiset.",
+      "config": "configs/ablation_study/comment/negative_control_shuffle_labels.yaml",
+      "out_dir": "runs/ablation_study/comment/negative_control_shuffle_labels",
+      "updates": "{\"cognition_label_control\": \"shuffle\", \"cognition_label_control_seed\": 71}"
+    },
+    {
+      "name": "negative_control_random_labels",
+      "kind": "negative_control",
+      "description": "Sample random cognition labels from the empirical marginal distribution.",
+      "config": "configs/ablation_study/comment/negative_control_random_labels.yaml",
+      "out_dir": "runs/ablation_study/comment/negative_control_random_labels",
+      "updates": "{\"cognition_label_control\": \"random\", \"cognition_label_control_seed\": 71}"
+    },
+    {
+      "name": "probe_lowrank_024",
+      "kind": "lowrank_probe",
+      "description": "Low-rank sensitivity probe: stance_lowrank_dim=24.",
+      "config": "configs/ablation_study/comment/probe_lowrank_024.yaml",
+      "out_dir": "runs/ablation_study/comment/probe_lowrank_024",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_lowrank_dim\": 24, \"stance_prior_type\": \"spike_slab\"}"
+    },
+    {
+      "name": "probe_lowrank_048",
+      "kind": "lowrank_probe",
+      "description": "Low-rank sensitivity probe: stance_lowrank_dim=48.",
+      "config": "configs/ablation_study/comment/probe_lowrank_048.yaml",
+      "out_dir": "runs/ablation_study/comment/probe_lowrank_048",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_lowrank_dim\": 48, \"stance_prior_type\": \"spike_slab\"}"
+    },
+    {
+      "name": "probe_lowrank_096",
+      "kind": "lowrank_probe",
+      "description": "Low-rank sensitivity probe: stance_lowrank_dim=96.",
+      "config": "configs/ablation_study/comment/probe_lowrank_096.yaml",
+      "out_dir": "runs/ablation_study/comment/probe_lowrank_096",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_lowrank_dim\": 96, \"stance_prior_type\": \"spike_slab\"}"
+    },
+    {
+      "name": "probe_lowrank_192",
+      "kind": "lowrank_probe",
+      "description": "Low-rank sensitivity probe: stance_lowrank_dim=192.",
+      "config": "configs/ablation_study/comment/probe_lowrank_192.yaml",
+      "out_dir": "runs/ablation_study/comment/probe_lowrank_192",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_lowrank_dim\": 192, \"stance_prior_type\": \"spike_slab\"}"
+    },
+    {
+      "name": "probe_lowrank_300",
+      "kind": "lowrank_probe",
+      "description": "Low-rank sensitivity probe: stance_lowrank_dim=300.",
+      "config": "configs/ablation_study/comment/probe_lowrank_300.yaml",
+      "out_dir": "runs/ablation_study/comment/probe_lowrank_300",
+      "updates": "{\"disable_stance\": false, \"stance_evidence_mode\": \"full\", \"stance_lowrank_dim\": 300, \"stance_prior_type\": \"spike_slab\"}"
+    }
+  ]
+}

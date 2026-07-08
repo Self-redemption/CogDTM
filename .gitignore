@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Research data and generated artifacts
+data/
+datasets/
+external/
+cache/
+runs/
+outputs/
+checkpoints/
+logs/
+wandb/
+mlruns/
+figures/_outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.xlsx
+
+# Large local embeddings / corpora
+*.vec
+*.bin
+*.csv.gz
+*.jsonl
+*.jsonl.gz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
