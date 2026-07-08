@@ -2,8 +2,6 @@
 
 CogDTM is a research codebase for an Event-Cognition Disentangled Jump Dynamic Embedded Topic Model. It trains dynamic topic models with cognition-label evidence, stance jump priors, contextual document encoders, ablation configurations, reevaluation utilities, and publication-style figure scripts.
 
-This public repository contains code, experiment configurations, and plotting scripts only. Datasets, embeddings, model checkpoints, generated runs, cache files, and figure outputs are intentionally excluded.
-
 ## Repository Layout
 
 ```text
@@ -18,19 +16,6 @@ configs/                        Dataset and ablation YAML configs
 figures/                        Figure generation utilities and scripts
 requirements.txt
 ```
-
-## Privacy And Data Policy
-
-The following are excluded by `.gitignore` and should not be committed:
-
-- raw datasets under `data/`, `datasets/`, or `external/`
-- pretrained embeddings such as `*.vec` or `*.bin`
-- checkpoints such as `*.pt`, `*.pth`, `*.ckpt`, `*.safetensors`
-- generated experiment outputs under `runs/`, `outputs/`, `logs/`, `cache/`
-- generated figure artifacts under `figures/_outputs/`
-- local environment files such as `.env`
-
-The included configs use relative placeholder paths like `data/train_congitive_label/labeled_CHNCI.csv`. Replace these with your local dataset paths or prepare files under the same ignored `data/` layout.
 
 ## Environment Setup
 
@@ -119,9 +104,3 @@ Figure scripts read trained artifacts from `runs/` and write generated figures t
 ```bash
 bash figures/run_all.sh
 ```
-
-## Notes
-
-- The repository is code-first and does not include private datasets or trained weights.
-- Config paths are intentionally relative so the project can be cloned and adapted on another machine.
-- Sentence-BERT support requires `sentence-transformers`; if cached embeddings are available, the code can reuse them through `sbert_cache_path`.
